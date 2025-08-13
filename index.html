@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        background: linear-gradient(135deg, #8e2de2, #c471ed, #f64f59);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        text-align: center;
+        max-width: 350px;
+        width: 100%;
+    }
+    h2 {
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    input[type="text"], input[type="color"] {
+        width: 80%;
+        padding: 8px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: orange;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: darkorange;
+    }
+    #qrCode {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>QR Code Generators</h2>
+    <input type="text" id="qrText" placeholder="url or text">
+    <br>
+    <button onclick="generateQR()">QR Code yaratish</button>
+    <br>
+    <div id="qrCode"></div>
+    <div id="colorPickers" style="display:none; margin-top: 15px;">
+        <label>QR Code rangi: <input type="color" id="qrColor" value="#000000"></label>
+        <br>
+        <label>QR Code fon rangi: <input type="color" id="bgColor" value="#ffffff"></label>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script>
+let qr;
+
+function generateQR() {
+    const text = document.getElementById("qrText").value.trim();
+    if (text === "") {
+        alert("Введите текст или ссылку!");
+        return;
+    }
+
+    document.getElementById("qrCode").innerHTML = "";
+    qr = new QRCode(document.getElementById("qrCode"), {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: document.getElementById("qrColor")?.value || "#000000",
+        colorLight: document.getElementById("bgColor")?.value || "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("colorPickers").style.display = "block";
+}
+
+document.getElementById("qrColor").addEventListener("input", updateColors);
+document.getElementById("bgColor").addEventListener("input", updateColors);
+
+function updateColors() {
+    const text = document.getElementById("qrText").value.trim();
+    if (text !== "") {
+        generateQR();
+    }
+}
+</script>
+
+</body>
+</html>
